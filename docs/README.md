@@ -23,3 +23,4 @@ For full documentation visit [mkdocs.org](https://www.mkdocs.org).
 ## Material docs
 
 [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)
+
