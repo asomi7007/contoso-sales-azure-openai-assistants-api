@@ -1,0 +1,636 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../conversation/">
+      
+      
+        <link rel="next" href="../deployment/">
+      
+      
+      <link rel="icon" href="../media/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.22">
+    
+    
+      
+        <title>Development - Contoso Sales AI Assistant</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.84d31ad4.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/custom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="pink">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Contoso Sales AI Assistant" class="md-header__button md-logo" aria-label="Contoso Sales AI Assistant" data-md-component="logo">
+      
+  <img src="../media/favicon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Contoso Sales AI Assistant
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Development
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="pink" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 2c-1.82 0-3.53.5-5 1.35C8 5.08 10 8.3 10 12s-2 6.92-5 8.65C6.47 21.5 8.18 22 10 22a10 10 0 0 0 10-10A10 10 0 0 0 10 2"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="amber" data-md-color-accent="cyan" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Contoso Sales AI Assistant" class="md-nav__button md-logo" aria-label="Contoso Sales AI Assistant" data-md-component="logo">
+      
+  <img src="../media/favicon.png" alt="logo">
+
+    </a>
+    Contoso Sales AI Assistant
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Security
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Resources
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conversation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Conversation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Development
+    
+  </span>
+  
+
+      </a>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Deployment
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Summary
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">개발 환경 설정<a class="headerlink" href="#_1" title="Permanent link">¶</a></h1>
+<p>이 문서는 Contoso 영업 어시스턴트를 로컬에서 실행하기 위해 개발 환경을 설정하는 방법을 설명합니다. Azure OpenAI 리소스를 생성하고 Chainlit Literal AI API 키를 생성해야 합니다. Contoso 영업 어시스턴트를 배포할 때 이러한 단계 대부분이 자동화됩니다.</p>
+<h2 id="vs-code-contoso">VS Code에서 Contoso 영업 어시스턴트 프로젝트 열기<a class="headerlink" href="#vs-code-contoso" title="Permanent link">¶</a></h2>
+<h3 id="_2">사전 필수 조건<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
+<ol>
+<li>Visual Studio Code와 Remote - Containers 확장이 설치되어 있어야 합니다. Visual Studio Code Marketplace에서 <a href="https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers">Remote - Containers</a> 확장을 설치할 수 있습니다.</li>
+<li>Docker Desktop이 설치되어 있어야 합니다. <a href="https://www.docker.com/products/docker-desktop">Docker Desktop</a>에서 Docker Desktop을 다운로드할 수 있습니다.</li>
+</ol>
+<p>다음 단계를 수행하여 Visual Studio Code에서 Contoso 영업 어시스턴트 프로젝트를 엽니다:</p>
+<ol>
+<li>
+<p><strong>저장소 복제</strong></p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Azure-Samples/contoso-sales-azure-openai-assistants-api.git
+</code></pre></div>
+</li>
+<li>
+<p><strong>프로젝트 폴더로 이동</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>contoso-sales-azure-openai-assistants-api
+</code></pre></div>
+</li>
+<li>
+<p><strong>Visual Studio Code에서 프로젝트 열기</strong></p>
+<div class="highlight"><pre><span></span><code>code<span class="w"> </span>.
+</code></pre></div>
+</li>
+<li>
+<p><strong>개발 컨테이너에서 열도록 메시지가 표시됩니다.</strong> <code>Reopen in Container</code>를 선택하면 VS Code가 개발 컨테이너를 구축하고 프로젝트를 엽니다.</p>
+</li>
+</ol>
+<h2 id="env"><code>.env</code> 파일 생성<a class="headerlink" href="#env" title="Permanent link">¶</a></h2>
+<p>Azure OpenAI 리소스를 생성할 때 <code>Endpoint</code> 및 <code>Key</code> 값을 <code>.env</code> 파일에 복사해야 합니다. <code>.env</code> 파일은 Contoso 영업 어시스턴트의 환경 변수를 저장하는 데 사용됩니다.</p>
+<ol>
+<li><code>.env.example</code> 파일을 복사하고 이름을 <code>.env</code>로 바꿉니다. 이 파일은 src 폴더에 있습니다.</li>
+<li>
+<p><code>.env</code> 파일을 열고 필요한 값을 입력합니다. 다음은 필요한 환경 변수 목록과 각 변수에 대한 설명입니다:</p>
+<table>
+<thead>
+<tr>
+<th>변수</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AZURE_OPENAI_ENDPOINT</code></td>
+<td>Azure OpenAI 끝점</td>
+</tr>
+<tr>
+<td><code>AZURE_OPENAI_API_KEY</code></td>
+<td>Azure OpenAI 키</td>
+</tr>
+<tr>
+<td><code>AZURE_OPENAI_DEPLOYMENT</code></td>
+<td>gpt-4o</td>
+</tr>
+<tr>
+<td><code>AZURE_OPENAI_API_VERSION</code></td>
+<td>2024-05-01-preview. 2024년 11월 기준</td>
+</tr>
+<tr>
+<td><code>AZURE_OPENAI_ASSISTANT_ID</code></td>
+<td>Azure OpenAI Assistant ID</td>
+</tr>
+<tr>
+<td><code>ASSISTANT_PASSWORD</code></td>
+<td>기억하기 쉬운 것으로 설정하세요. 배포할 때 복잡한 비밀번호가 자동 생성됩니다.</td>
+</tr>
+<tr>
+<td><code>LITERAL_API_KEY</code></td>
+<td>Literal AI API 키. 기본적으로 이 프로젝트는 대화 기록을 위해 Chainlit Literal AI API를 사용합니다. 자신의 <a href="https://docs.chainlit.io/data-persistence/custom">Custom Data Layer</a>를 배포할 수 있습니다.</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+<h2 id="azure">Azure 리소스 생성<a class="headerlink" href="#azure" title="Permanent link">¶</a></h2>
+<h3 id="azure-openai">Azure OpenAI 리소스 생성<a class="headerlink" href="#azure-openai" title="Permanent link">¶</a></h3>
+<p>Azure 구독에서 GPT-4o 배포 버전 2024-08-06 이상으로 <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/create-resource?pivots=web-portal">Azure OpenAI 리소스</a>를 생성합니다. 다음 단계에 따라 Azure OpenAI 리소스를 생성합니다:</p>
+<ol>
+<li><a href="https://portal.azure.com/?microsoft_azure_marketplace_ItemHideKey=microsoft_openai_tip#create/Microsoft.CognitiveServicesOpenAI">Azure 포털로 이동하여 OpenAI 리소스 생성</a>하고 Azure 계정으로 로그인합니다.</li>
+<li><a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/create-resource?pivots=web-portal">Azure OpenAI 리소스 생성</a> 설명서를 따릅니다.</li>
+<li>GPT-4o 배포 버전 2024-08-06 이상으로 Azure OpenAI 리소스를 생성해야 합니다.</li>
+<li><code>Endpoint</code> 및 <code>Key</code> 값을 이전 단계에서 생성한 <code>.env</code> 파일에 복사해야 합니다.</li>
+<li>gpt-4o 모델을 생성하면 Azure AI Studio 포털로 연결되어 모델 배포를 생성할 수 있습니다.</li>
+<li>모델을 생성한 후 모델 배포를 <strong>편집</strong>하여 버전을 2024-08-06 이상으로 설정하고 분당 약 60K 토큰을 선택합니다.</li>
+<li>Azure AI Studio 포털을 열어 두세요. 다음 단계에서 Assistant를 생성해야 합니다.</li>
+</ol>
+<h3 id="azure-openai-assistant">Azure OpenAI Assistant 생성<a class="headerlink" href="#azure-openai-assistant" title="Permanent link">¶</a></h3>
+<ol>
+<li>Azure AI Studio 포털에서 왼쪽 메뉴의 <strong>Assistants</strong>를 선택합니다.</li>
+<li><strong>Create assistant</strong>를 선택합니다.</li>
+<li><code>Assistant ID</code>를 이전 단계에서 생성한 <code>.env</code> 파일에 복사합니다. Assistant ID는 Azure OpenAI Assistant와 상호작용하는 데 사용되며 다음과 같이 보입니다: <code>id:asst_3hOfhqSLjbbKwqPvNtmJ3gYz</code>.</li>
+</ol>
+<p>자세한 내용은 <a href="https://learn.microsoft.com/azure/ai-services/openai/assistants-quickstart?tabs=command-line%2Ctypescript-keyless&amp;pivots=programming-language-ai-studio">Quickstart: Azure OpenAI Assistants 시작하기</a>를 참조하세요.</p>
+<h3 id="chainlit-literal-ai-api">Chainlit Literal AI API 키 생성<a class="headerlink" href="#chainlit-literal-ai-api" title="Permanent link">¶</a></h3>
+<ol>
+<li><a href="https://cloud.getliteral.ai/">Literal AI</a>로 이동합니다.</li>
+<li>프로젝트를 생성하고 Settings로 이동하여 API 키를 가져옵니다.</li>
+<li>API 키를 이전 단계에서 생성한 <code>.env</code> 파일에 복사합니다.</li>
+</ol>
+<h2 id="_3">🚀 로컬에서 실행<a class="headerlink" href="#_3" title="Permanent link">¶</a></h2>
+<h3 id="python">Python 의존성 설치<a class="headerlink" href="#python" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements-dev.txt
+</code></pre></div>
+<h3 id="_4">로컬 개발 서버 실행<a class="headerlink" href="#_4" title="Permanent link">¶</a></h3>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>src
+chainlit<span class="w"> </span>run<span class="w"> </span>app.py
+</code></pre></div>
+<p>애플리케이션이 <code>http://localhost:8000/sales</code>에서 실행됩니다.</p>
+<h2 id="_5">💻 커스터마이징<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<h3 id="_6">시스템 프롬프트 수정<a class="headerlink" href="#_6" title="Permanent link">¶</a></h3>
+<p><code>src/instructions.txt</code> 파일을 편집하여 Assistant의 행동을 변경합니다:</p>
+<div class="highlight"><pre><span></span><code>Advanced Sales Analysis Agent Guidelines
+========================================
+
+- Your role is to assist Contoso users with sales data inquiries...
+</code></pre></div>
+<h3 id="function">새로운 Function 추가<a class="headerlink" href="#function" title="Permanent link">¶</a></h3>
+<p><code>src/sales_data.py</code>에 새로운 비즈니스 로직 함수를 추가합니다:</p>
+<div class="highlight"><pre><span></span><code><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_top_customers</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QueryResults</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""상위 고객 목록을 반환하는 사용자 정의 함수"""</span>
+    <span class="n">query</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"""</span>
+<span class="s2">        SELECT customer_id, SUM(revenue) as total_revenue </span>
+<span class="s2">        FROM sales_data </span>
+<span class="s2">        GROUP BY customer_id </span>
+<span class="s2">        ORDER BY total_revenue DESC </span>
+<span class="s2">        LIMIT </span><span class="si">{</span><span class="n">limit</span><span class="si">}</span>
+<span class="s2">    """</span>
+    <span class="k">return</span> <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">ask_database</span><span class="p">(</span><span class="n">query</span><span class="p">)</span>
+</code></pre></div>
+<p>그리고 <code>src/create_assistant.py</code>의 <code>tools_list</code>에 함수 스키마를 추가합니다:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+    <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"function"</span><span class="p">,</span>
+    <span class="s2">"function"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"get_top_customers"</span><span class="p">,</span>
+        <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"상위 고객 목록 조회"</span><span class="p">,</span>
+        <span class="s2">"parameters"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"object"</span><span class="p">,</span>
+            <span class="s2">"properties"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"limit"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"integer"</span><span class="p">,</span> <span class="s2">"description"</span><span class="p">:</span> <span class="s2">"반환할 고객 수"</span><span class="p">}</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="ui">UI 커스터마이징<a class="headerlink" href="#ui" title="Permanent link">¶</a></h3>
+<ul>
+<li><strong>스타일</strong>: <code>public/custom.css</code> 또는 <code>src/public/custom.css</code> 수정</li>
+<li><strong>로고</strong>: <code>public/</code> 폴더에 이미지 추가</li>
+<li><strong>Chainlit 설정</strong>: <code>src/chainlit.md</code> (채팅 시작 메시지 등)</li>
+</ul>
+<h2 id="_7">📚 추가 리소스<a class="headerlink" href="#_7" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="https://docs.chainlit.io/">Chainlit 문서</a></li>
+<li><a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/assistants">Azure OpenAI Assistants API</a></li>
+<li><a href="https://fastapi.tiangolo.com/">FastAPI 문서</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer">
+        
+          
+          <a href="../conversation/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Conversation">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Conversation
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../deployment/" class="md-footer__link md-footer__link--next" aria-label="Next: Deployment">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Deployment
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["navigation.instant", "navigation.footer", "content.code.copy"], "search": "../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

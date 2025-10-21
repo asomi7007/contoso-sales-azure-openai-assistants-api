@@ -1,0 +1,584 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../resources/">
+      
+      
+        <link rel="next" href="../development/">
+      
+      
+      <link rel="icon" href="../media/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.22">
+    
+    
+      
+        <title>Conversation - Contoso Sales AI Assistant</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.84d31ad4.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/custom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="pink">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Contoso Sales AI Assistant" class="md-header__button md-logo" aria-label="Contoso Sales AI Assistant" data-md-component="logo">
+      
+  <img src="../media/favicon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Contoso Sales AI Assistant
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Conversation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="pink" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 2c-1.82 0-3.53.5-5 1.35C8 5.08 10 8.3 10 12s-2 6.92-5 8.65C6.47 21.5 8.18 22 10 22a10 10 0 0 0 10-10A10 10 0 0 0 10 2"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="amber" data-md-color-accent="cyan" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Contoso Sales AI Assistant" class="md-nav__button md-logo" aria-label="Contoso Sales AI Assistant" data-md-component="logo">
+      
+  <img src="../media/favicon.png" alt="logo">
+
+    </a>
+    Contoso Sales AI Assistant
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Security
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Resources
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Conversation
+    
+  </span>
+  
+
+      </a>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Development
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Deployment
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Summary
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="contoso">Contoso 영업 어시스턴트와 대화하기<a class="headerlink" href="#contoso" title="Permanent link">¶</a></h1>
+<h2 id="_1">실습 개요<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<ol>
+<li>
+<p>아래는 데모 스크립트이지만, 애플리케이션이 대규모 언어 모델(LLM)을 기반으로 하므로 대화는 다양합니다. <strong>받는 응답에 따라 조정할 준비를 하세요.</strong></p>
+<p>스크립트는 엄격한 규칙이 아닌 가이드입니다. <strong>그러나 일부 프롬프트는 대량의 데이터를 생성할 수 있어 어시스턴트에 스트리밍될 때 지루할 수 있음을 인식하세요.</strong> 참여도를 유지하려면 간결한 응답을 생성하는 프롬프트를 사용하는 것이 좋습니다. 어시스턴트 지침은 데이터베이스에서 반환되는 데이터를 줄이기 위해 데이터 집계를 선호합니다.</p>
+</li>
+<li>
+<p>채팅 창은 LLM <a href="https://en.wikipedia.org/wiki/Prompt_engineering#Chain-of-thought" target="_blank">Chain of Thought</a>를 표시합니다. 이는 대화의 맥락을 이해하는 데 도움이 되기 위해 활성화됩니다. <strong>각각의 드롭다운을 클릭하여 "Function" 도구의 SQL 쿼리 및 결과와 "Code Interpreter" 도구가 생성한 Python 코드를 볼 수 있습니다.</strong> "Chain of Thought"는 컨텍스트를 채팅 창으로 스트리밍해야 하므로 오버헤드가 있습니다. 프로덕션에서는 "Chain of Thought"를 비활성화할 것입니다.</p>
+</li>
+<li>
+<p>Code Interpreter 성능 실행 시간은 코드 복잡성, 위치, 시간에 따라 다를 수 있으므로 Python 코드 실행을 기다릴 때 인내심을 갖고 시간을 채울 대화 포인트를 준비하세요.</p>
+</li>
+</ol>
+<h2 id="_2">데모 스크립트<a class="headerlink" href="#_2" title="Permanent link">¶</a></h2>
+<h3 id="_3">애플리케이션 접속<a class="headerlink" href="#_3" title="Permanent link">¶</a></h3>
+<ol>
+<li>
+<p><strong>브라우저에서 애플리케이션 URL 접속</strong>
+   </p><div class="highlight"><pre><span></span><code>https://[앱이름].azurecontainerapps.io/sales
+</code></pre></div><p></p>
+</li>
+<li>
+<p><strong>로그인</strong></p>
+</li>
+<li>사용자명: <code>sales@contoso.com</code></li>
+<li>
+<p>비밀번호: <code>password</code></p>
+</li>
+<li>
+<p><strong>UI 설정</strong></p>
+</li>
+<li>우측 상단 사용자 아이콘 클릭</li>
+<li>Light Mode 선택</li>
+<li>대화 기록 닫기로 시작</li>
+</ol>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../media/ux-intro.png" data-desc-position="bottom"><img alt="ux-intro" src="../media/ux-intro.png"></a></p>
+<h3 id="_4">대화 시작하기<a class="headerlink" href="#_4" title="Permanent link">¶</a></h3>
+<h4 id="help">도움말 (Help)<a class="headerlink" href="#help" title="Permanent link">¶</a></h4>
+<p>채팅 창 중앙에 프롬프트 스타터가 있습니다. 이들 중 하나를 선택하여 대화를 시작할 수 있습니다.</p>
+<ol>
+<li>
+<p>채팅 창 스타터에서 <strong>Help</strong>를 선택합니다.</p>
+<p>이렇게 하면 어시스턴트가 답할 수 있는 샘플 질문 목록이 표시됩니다. 시작 시 어시스턴트가 데이터베이스 스키마, 상품 카테고리, 상품 유형, 보고 연도를 로드했으므로 도움말을 제공할 때 이 컨텍스트를 사용합니다.</p>
+</li>
+<li>
+<p><strong>Help (선호하는 언어로)</strong>를 입력합니다. 예: <strong><code>Help in Korean</code> (한국어로 도움말), <code>Help in French</code> (프랑스어로 도움말)</strong> 등. 이렇게 하면 어시스턴트가 답할 수 있는 샘플 질문 목록이 선호하는 언어로 표시됩니다.</p>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Contoso 영업 어시스턴트와 선택한 언어로 채팅할 수 있지만 먼저 테스트하세요. Code Interpreter가 시각화에 모든 언어 글꼴을 지원하지 않을 수 있음을 기억하세요.</p>
+</div>
+<h4 id="sales-by-region">지역별 매출 (Sales by Region)<a class="headerlink" href="#sales-by-region" title="Permanent link">¶</a></h4>
+<ol>
+<li><strong>Start new chart</strong>를 선택합니다.</li>
+<li>
+<p>왼쪽에서 두 번째 스타터 선택: <strong><code>Create a vivid pie chart of sales by region.</code></strong> (지역별 매출의 생생한 파이 차트를 만들어줘.)</p>
+<p>LLM은 먼저 SQL 쿼리를 생성합니다. 그런 다음 ask_database 함수를 호출하여 쿼리를 실행하고 결과를 반환합니다. 그 후 LLM은 쿼리 결과에 따라 파이 차트를 생성하는 Python 코드를 생성합니다. "Chain of Thought"를 보면 SQL 쿼리, 결과, Code Interpreter에서 실행한 파이 차트 생성 Python 코드를 볼 수 있습니다.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../media/cot.png" data-desc-position="bottom"><img alt="cot" src="../media/cot.png"></a></p>
+</li>
+</ol>
+<h4 id="tents-for-beginners">초보자 친화적인 텐트 (Tents for Beginners)<a class="headerlink" href="#tents-for-beginners" title="Permanent link">¶</a></h4>
+<ol>
+<li>
+<p>다음으로 초보자 친화적인 텐트에 대해 물어봅시다. 판매 데이터베이스는 데이터베이스의 초점이 판매 데이터이므로 제품에 대한 제한된 지식을 갖고 있으므로 LLM은 사용 가능한 데이터에 따라 <strong>제한된</strong> 응답을 생성합니다.</p>
+<p>질문 제출: <strong><code>What beginner-friendly tents does Contoso sell?</code></strong> (Contoso에서 판매하는 초보자 친화적인 텐트는 무엇인가요?)</p>
+</li>
+</ol>
+<h4 id="extend-the-assistants-knowledge">어시스턴트의 지식 확장 (Extend the Assistant's Knowledge)<a class="headerlink" href="#extend-the-assistants-knowledge" title="Permanent link">¶</a></h4>
+<ol>
+<li>
+<p>이제 Contoso Tents Datasheet를 Assistants API에 업로드할 것입니다. 이를 통해 어시스턴트가 텐트에 대한 더 자세한 정보를 제공할 수 있습니다. Assistants API는 PDF를 벡터화하고 데이터를 벡터 저장소에 저장하며 LLM은 하이브리드(의미 및 키워드) 쿼리를 사용하여 데이터에 액세스할 수 있습니다.</p>
+</li>
+<li>
+<p><strong>contoso-tents-datasheet.pdf</strong>를 Contoso 영업 어시스턴트로 드래그 앤 드롭합니다. 어시스턴트가 이제 텐트 데이터에 액세스할 수 있습니다. PDF 파일은 이 저장소의 <strong>resources</strong> 폴더에서 찾을 수 있습니다.</p>
+</li>
+<li>질문 추가: <strong><code>What beginner-friendly tents does Contoso sell?</code></strong> (초보자 친화적인 텐트는 무엇인가요?)</li>
+<li>
+<p>질문을 다시 제출합니다.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../media/extending-context.png" data-desc-position="bottom"><img alt="Add the pdf to the prompt" src="../media/extending-context.png"></a></p>
+</li>
+</ol>
+<p>이제 어시스턴트는 텐트 데이터에 액세스할 수 있고 더 자세한 정보를 제공할 수 있습니다.</p>
+<ol>
+<li>이제 판매 데이터베이스와 텐트 데이터시트의 데이터를 결합하여 더 자세한 분석을 제공할 것입니다.</li>
+</ol>
+<p>질문 제출: <strong><code>Show sales of BACKPACKING TENTS by region and include a brief description in the table about each tent.</code></strong> (지역별 백패킹 텐트 매출을 보여주고, 각 텐트에 대한 간단한 설명을 표에 포함해줘.)</p>
+<h4 id="excel-create-an-excel-file">Excel 파일 생성 (Create an Excel File)<a class="headerlink" href="#excel-create-an-excel-file" title="Permanent link">¶</a></h4>
+<ol>
+<li>마지막으로 Assistants API, LLM 및 코드 인터프리터를 사용하여 초보자 친화적인 텐트의 매출 보고서를 Excel 형식으로 생성합시다.</li>
+</ol>
+<p>질문 제출: <strong><code>Create an excel file</code></strong> (엑셀 파일을 만들어줘)</p>
+<p>LLM이 Excel 파일을 생성하는 Python 코드를 생성합니다. 다운로드 링크를 선택하여 파일을 다운로드하고 Excel에서 열 수 있습니다.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../media/download-as-excel.png" data-desc-position="bottom"><img alt="" src="../media/download-as-excel.png"></a></p>
+<!-- ![chat-window](media/chat-window.png) -->
+
+<h2 id="_5">추가 질문 예시<a class="headerlink" href="#_5" title="Permanent link">¶</a></h2>
+<p>어시스턴트는 판매 데이터에 대한 광범위한 질문에 답할 수 있습니다. 다음은 물어볼 수 있는 추가 질문입니다:</p>
+<ol>
+<li><strong><code>What are the top 5 products by sales?</code></strong> (매출 기준 상위 5개 제품은 무엇인가요?)</li>
+<li><strong><code>Sales by region?</code></strong> (지역별 매출은?)</li>
+<li><strong><code>Sales by category?</code></strong> (카테고리별 매출은?)</li>
+<li><strong><code>What are the top 5 products by sales for travel?</code></strong> (여행 카테고리에서 매출 기준 상위 5개 제품은 무엇인가요?)</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer">
+        
+          
+          <a href="../resources/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Resources">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Resources
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../development/" class="md-footer__link md-footer__link--next" aria-label="Next: Development">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Development
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["navigation.instant", "navigation.footer", "content.code.copy"], "search": "../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

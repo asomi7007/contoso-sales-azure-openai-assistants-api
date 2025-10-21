@@ -1,0 +1,651 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+        <link rel="next" href="security/">
+      
+      
+      <link rel="icon" href="media/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.22">
+    
+    
+      
+        <title>Contoso Sales AI Assistant</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.84d31ad4.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="css/custom.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  <link href="assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="pink">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="." title="Contoso Sales AI Assistant" class="md-header__button md-logo" aria-label="Contoso Sales AI Assistant" data-md-component="logo">
+      
+  <img src="media/favicon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Contoso Sales AI Assistant
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Introduction
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="pink" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 2c-1.82 0-3.53.5-5 1.35C8 5.08 10 8.3 10 12s-2 6.92-5 8.65C6.47 21.5 8.18 22 10 22a10 10 0 0 0 10-10A10 10 0 0 0 10 2"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="amber" data-md-color-accent="cyan" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="." title="Contoso Sales AI Assistant" class="md-nav__button md-logo" aria-label="Contoso Sales AI Assistant" data-md-component="logo">
+      
+  <img src="media/favicon.png" alt="logo">
+
+    </a>
+    Contoso Sales AI Assistant
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+      <a href="." class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Introduction
+    
+  </span>
+  
+
+      </a>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Security
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Resources
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="conversation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Conversation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Development
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Deployment
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Summary
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="contoso">Contoso 영업 어시스턴트<a class="headerlink" href="#contoso" title="Permanent link">¶</a></h1>
+<h2 id="contoso_1">Contoso 영업 어시스턴트 소개<a class="headerlink" href="#contoso_1" title="Permanent link">¶</a></h2>
+<p>여러분은 야외 장비를 판매하는 다국적 소매 회사인 Contoso의 영업 관리자입니다. 영업 데이터를 분석하여 트렌드를 찾고, 고객 선호도를 파악하고, 정보에 기반한 비즈니스 의사결정을 내려야 합니다. 이를 도와드리기 위해 Contoso는 영업 데이터에 대한 질문에 답할 수 있는 대화형 어시스턴트를 개발했습니다.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="media/persona.png" data-desc-position="bottom"><img alt="Contoso 영업 어시스턴트" src="media/persona.png"></a></p>
+<h2 id="_1">솔루션 개요<a class="headerlink" href="#_1" title="Permanent link">¶</a></h2>
+<p>Contoso 영업 어시스턴트는 영업 데이터에 대한 질문에 답하고, 차트를 생성하고, 추가 분석을 위한 Excel 파일을 생성할 수 있는 대화형 에이전트입니다.</p>
+<p>이 앱은 <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/models" target="_blank">Azure OpenAI GPT-4o</a>, <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/assistants" target="_blank">Azure OpenAI Assistants API</a>, 그리고 <a href="https://docs.chainlit.io/" target="_blank">Chainlit</a> 대화형 AI 웹 프레임워크로 구축되었습니다.</p>
+<p>이 앱은 4만 개 행의 합성 데이터를 포함하는 읽기 전용 SQLite Contoso 영업 데이터베이스를 사용합니다. 앱 시작 시 영업 데이터베이스 스키마, 상품 카테고리, 상품 유형, 보고 연도를 읽은 후 이 정보를 Azure OpenAI Assistants API 명령 컨텍스트에 추가합니다.</p>
+<p>Contoso 영업 어시스턴트 앱은 Azure Container Apps를 사용하여 Azure에 배포됩니다. 앱은 완전히 비동기이며, FastAPI 프레임워크를 사용하고, 모든 응답을 사용자에게 실시간으로 스트리밍합니다.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="media/Architecture.png" data-desc-position="bottom"><img alt="앱 아키텍처의 높은 수준의 보기" src="media/Architecture.png"></a></p>
+<!-- The Contoso Sales Assistant integrates Azure OpenAI Assistants API with Chainlit to deliver a streamlined conversational experience. The Azure OpenAI Assistants API manages conversation flow, orchestrates tools, and generates responses, while Chainlit provides the conversational web interface for users. The LLM generates SQL queries, Python code, and other responses based on user input, and the app uses the Azure OpenAI Assistants API to execute these tasks. -->
+
+<h2 id="azure-openai-assistants-api">Azure OpenAI Assistants API를 오케스트레이터로 사용<a class="headerlink" href="#azure-openai-assistants-api" title="Permanent link">¶</a></h2>
+<p>OpenAI Assistants API는 오케스트레이터 역할을 하며, 사용자 입력에 따라 여러 도구와 함수를 관리합니다. tool_choice와 같은 매개변수를 사용하여 단일 요청 내에서 작업을 적절한 도구로 원활하게 지시하며, 워크플로 전체에서 컨텍스트를 유지합니다. 이러한 오케스트레이션은 백엔드 복잡성을 줄이므로 개발자는 핵심 기능에 집중할 수 있으며, API는 다중 도구 자동화를 동적으로 처리하므로 정교한 애플리케이션에 이상적입니다.</p>
+<h2 id="azure-openai-assistants-api_1">Azure OpenAI Assistants API를 사용하는 이유?<a class="headerlink" href="#azure-openai-assistants-api_1" title="Permanent link">¶</a></h2>
+<p>Azure OpenAI Assistants API는 주요 작업을 단순화하여 생성형 AI 앱을 더 쉽게 구축할 수 있게 합니다:</p>
+<ol>
+<li><strong>상태 유지</strong>: 기본 제공 대화 상태 관리</li>
+<li><strong>개발 노력 감소</strong>: AI 통합의 복잡성을 추상화하여 개발자가 AI 모델 상호작용 관리가 아닌 기능 구축에 집중할 수 있음</li>
+<li><strong>컨텍스트 관리</strong>: API가 자동으로 대화 컨텍스트를 처리하여 AI가 상호작용 전체에서 관련성 있고 일관된 응답을 제공하도록 함</li>
+<li><strong>강력한 기본 도구 및 제3자 확장성</strong>: 함수, 코드 인터프리터, 파일 검색을 포함한 최대 128개의 도구에 병렬로 액세스</li>
+<li><strong>확장성</strong>: 작업 부하와 리소스를 자동으로 관리하여 소규모 및 대규모 사용자 기반을 모두 처리할 수 있도록 간편하게 확장 가능</li>
+<li><strong>컨텍스트 실행</strong>: API를 통해 LLM에 대해 컨텍스트를 정의하고 실행할 수 있으므로 데이터 쿼리나 특정 지침 기반 코드 생성과 같은 작업을 더 쉽게 수행할 수 있음</li>
+</ol>
+<p>다음 표는 Azure OpenAI Assistants API와 Chat Completions API를 비교합니다.</p>
+<table>
+<thead>
+<tr>
+<th>Chat Completions API</th>
+<th>Assistants API</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>상태 비저장</td>
+<td>지속성 있는 스레드를 가진 상태 저장</td>
+</tr>
+<tr>
+<td>가볍고 강력함</td>
+<td>자동 컨텍스트 관리</td>
+</tr>
+<tr>
+<td>작업 도구<br>- Function Calling</td>
+<td>병렬 다중 도구</td>
+</tr>
+<tr>
+<td></td>
+<td>작업 도구<br>- 코드 인터프리터<br>- Function Calling</td>
+</tr>
+<tr>
+<td></td>
+<td>지식 도구<br>- 다양한 형식의 파일 검색</td>
+</tr>
+</tbody>
+</table>
+<h2 id="assistants">Assistants 구성 요소<a class="headerlink" href="#assistants" title="Permanent link">¶</a></h2>
+<p>Azure OpenAI Assistants API의 구성 요소에 대한 자세한 정보는 <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/assistants" target="_blank">Azure OpenAI Assistants API 문서</a>를 참조하세요.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="media/assistants-overview.png" data-desc-position="bottom"><img alt="" src="media/assistants-overview.png"></a></p>
+<table>
+<thead>
+<tr>
+<th>구성 요소</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Assistant</strong></td>
+<td>Azure OpenAI 모델을 도구와 함께 사용하는 커스텀 AI</td>
+</tr>
+<tr>
+<td><strong>Thread</strong></td>
+<td>Assistant와 사용자 간의 대화 세션. 스레드는 메시지를 저장하고 모델의 컨텍스트에 맞추기 위해 자동으로 잘라내기를 처리합니다.</td>
+</tr>
+<tr>
+<td><strong>Message</strong></td>
+<td>Assistant 또는 사용자가 생성한 메시지. 메시지에는 텍스트, 이미지 및 기타 파일이 포함될 수 있습니다. 메시지는 스레드에 목록으로 저장됩니다.</td>
+</tr>
+<tr>
+<td><strong>Run</strong></td>
+<td>Assistant를 활성화하여 스레드의 내용을 기반으로 실행하기 시작합니다. Assistant는 자신의 구성과 스레드의 메시지를 사용하여 모델과 도구를 호출하여 작업을 수행합니다. 실행의 일부로 Assistant는 스레드에 메시지를 추가합니다.</td>
+</tr>
+<tr>
+<td><strong>Run Step</strong></td>
+<td>Assistant가 실행의 일부로 수행한 단계의 상세 목록입니다. Assistant는 실행 중에 도구를 호출하거나 메시지를 생성할 수 있습니다. 실행 단계를 검토하면 Assistant가 최종 결과에 도달하는 방식을 이해할 수 있습니다.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="openai">OpenAI 도구<a class="headerlink" href="#openai" title="Permanent link">¶</a></h3>
+<p>이 앱은 다음 Azure OpenAI 도구를 사용합니다:</p>
+<ol>
+<li><strong><a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Function Calling</a></strong>: LLM이 생성한 SQL 쿼리를 읽기 전용 SQLite 데이터베이스에 대해 실행</li>
+<li><strong><a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/code-interpreter?tabs=python" target="_blank">Code Interpreter</a></strong>: Python 코드를 실행하여 파이 차트 및 막대 차트와 같은 시각화를 생성하고 사용자가 더 깊이 있는 분석을 위해 다운로드할 수 있는 Excel 파일 생성</li>
+<li><strong><a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/file-search?tabs=python" target="_blank">File Search</a></strong>: 사용자가 로드한 Contoso 제품 데이터시트로 어시스턴트의 지식을 확장</li>
+</ol>
+<h3 id="_2">모범 사례<a class="headerlink" href="#_2" title="Permanent link">¶</a></h3>
+<p>이 앱은 Azure OpenAI Assistants API로 대화형 에이전트를 만들기 위한 모범 사례를 보여줍니다. 앱은 완전히 비동기이며, FastAPI 프레임워크를 사용하고, 모든 응답을 사용자에게 실시간으로 스트리밍합니다.</p>
+<h3 id="_3">확장<a class="headerlink" href="#_3" title="Permanent link">¶</a></h3>
+<p>이 솔루션은 데이터베이스를 변경하고 Azure OpenAI Assistants API 지침을 새로운 사용 사례에 맞게 조정하여 고객 지원과 같은 다른 시나리오를 쉽게 지원하도록 적응할 수 있습니다.</p>
+<h2 id="contoso_2">Contoso 영업 어시스턴트 소스 코드<a class="headerlink" href="#contoso_2" title="Permanent link">¶</a></h2>
+<p>소스 코드는 <a href="https://github.com/Azure-Samples/contoso-sales-azure-openai-assistants-api" target="_blank">Azure OpenAI Assistant API 및 Chainlit으로 구축된 Contoso 영업 어시스턴트</a> 저장소에서 사용할 수 있습니다.</p>
+<h2 id="azure-openai-assistants-api-as-an-orchestrator">Azure OpenAI Assistants API as an Orchestrator<a class="headerlink" href="#azure-openai-assistants-api-as-an-orchestrator" title="Permanent link">¶</a></h2>
+<p>The OpenAI Assistants API acts as an orchestrator, managing multiple tools and functions based on user input. Using parameters like tool_choice, it directs tasks to the right tools seamlessly within a single request, maintaining context across workflows. This orchestration reduces backend complexity, allowing developers to focus on core functionality while the API dynamically handles multi-tool automation, making it ideal for sophisticated applications.</p>
+<h2 id="why-use-the-azure-openai-assistants-api">Why use the Azure OpenAI Assistants API?<a class="headerlink" href="#why-use-the-azure-openai-assistants-api" title="Permanent link">¶</a></h2>
+<p>The Azure OpenAI Assistants API makes it easier to build Generative AI apps by simplifying key tasks:</p>
+<ol>
+<li><strong>Stateful</strong>: builtin conversation state management.</li>
+<li><strong>Reduced development effort</strong>: Abstracts the complexities of integrating AI allowing developers to focus on building features rather than managing the AI model interaction.</li>
+<li><strong>Context Management</strong>: The API automatically handles conversation context, ensuring the AI provides relevant, coherent responses throughout interactions.</li>
+<li><strong>Powerful native tools and 3rd Party extensibility</strong>: Access up to 128 tools in parallel&nbsp;including functions, code interpreter, and file search.</li>
+<li><strong>Scalability</strong>: It scales effortlessly, managing workloads and resources automatically to handle both small and large user bases.</li>
+<li><strong>Context Execution</strong>: The API lets you define and run context against an LLM, making it easier to perform tasks like data queries or code generation based on specific instructions.</li>
+</ol>
+<p>The following table compares the Azure OpenAI Assistants API with the Chat Completions API.</p>
+<table>
+<thead>
+<tr>
+<th>Chat Completions API</th>
+<th>Assistants API</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stateless</td>
+<td>Stateful with persistant threads</td>
+</tr>
+<tr>
+<td>Lightweight and powerful</td>
+<td>Automatic context management</td>
+</tr>
+<tr>
+<td>Action Tools<br>- Function calling</td>
+<td>Multiple tools in parallel</td>
+</tr>
+<tr>
+<td></td>
+<td>Action Tools<br>- Code Interpreter<br>- Function calling</td>
+</tr>
+<tr>
+<td></td>
+<td>Knowledge tools<br>- File Search in multiple formats</td>
+</tr>
+</tbody>
+</table>
+<h2 id="assistants-components">Assistants components<a class="headerlink" href="#assistants-components" title="Permanent link">¶</a></h2>
+<p>For more information on the components of the Azure OpenAI Assistants API, see the <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/assistants" target="_blank">Azure OpenAI Assistants API documentation</a>.</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="media/assistants-overview.png" data-desc-position="bottom"><img alt="" src="media/assistants-overview.png"></a></p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Assistant</strong></td>
+<td>Custom AI that uses Azure OpenAI models in conjunction with tools.</td>
+</tr>
+<tr>
+<td><strong>Thread</strong></td>
+<td>A conversation session between an Assistant and a user. Threads store Messages and automatically handle truncation to fit content into a model's context.</td>
+</tr>
+<tr>
+<td><strong>Message</strong></td>
+<td>A message created by an Assistant or a user. Messages can include text, images, and other files. Messages are stored as a list on the Thread.</td>
+</tr>
+<tr>
+<td><strong>Run</strong></td>
+<td>Activation of an Assistant to begin running based on the contents of the Thread. The Assistant uses its configuration and the Thread’s Messages to perform tasks by calling models and tools. As part of a Run, the Assistant appends Messages to the Thread.</td>
+</tr>
+<tr>
+<td><strong>Run Step</strong></td>
+<td>A detailed list of steps the Assistant took as part of a Run. An Assistant can call tools or create Messages during its run. Examining Run Steps allows you to understand how the Assistant is getting to its final results.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="openai-tools">OpenAI Tools<a class="headerlink" href="#openai-tools" title="Permanent link">¶</a></h3>
+<p>The app uses the following Azure OpenAI tools:</p>
+<ol>
+<li><strong><a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Function Calling</a></strong>: To execute LLM generated SQL queries against the read-only SQLite database.</li>
+<li><strong><a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/code-interpreter?tabs=python" target="_blank">Code Interpreter</a></strong>: To run Python code to create visualizations like pie charts and bar charts, and generate Excel files for users to download for deeper analysis.</li>
+<li><strong><a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/file-search?tabs=python" target="_blank">File Search</a></strong>: To extend the assistant's knowledge with user loaded Contoso product datasheets.</li>
+</ol>
+<h3 id="best-practices">Best Practices<a class="headerlink" href="#best-practices" title="Permanent link">¶</a></h3>
+<p>The app demonstrates best practices for creating a conversational agent with the Azure OpenAI Assistants API. The app is fully asynchronous, uses the FastAPI framework, and streams all responses to users in real-time.</p>
+<h3 id="extending">Extending<a class="headerlink" href="#extending" title="Permanent link">¶</a></h3>
+<p>This solution can be easily adapted to support other scenarios, such as customer support, simply by changing the database and adjusting the Azure OpenAI Assistants API instructions to fit the new use case.</p>
+<h2 id="the-contoso-sales-assistant-source-code">The Contoso Sales Assistant Source Code<a class="headerlink" href="#the-contoso-sales-assistant-source-code" title="Permanent link">¶</a></h2>
+<p>The source code is available in the <a href="https://github.com/Azure-Samples/contoso-sales-azure-openai-assistants-api" target="_blank">Contoso Sales Assistant built with the Azure OpenAI Assistant API and Chainlit</a>  repository.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer">
+        
+        
+          
+          <a href="security/" class="md-footer__link md-footer__link--next" aria-label="Next: Security">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Security
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": ".", "features": ["navigation.instant", "navigation.footer", "content.code.copy"], "search": "assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
